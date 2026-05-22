@@ -1,0 +1,17 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: my_database
+    ports:
+      - "3306:3306"
+
+  web:
+    image: nginx:latest
+    restart: always
+    ports:
+      - "8091:80"
+    depends_on:
+      - db
